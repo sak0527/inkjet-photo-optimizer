@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="description" content="Offline bilingual inkjet photo optimizer for Canon PIXMA G2430 and plain paper.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Inkjet Photo Optimizer</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">IO</div><div><h1>Inkjet Photo Optimizer</h1><p id="subtitle">Prepare photos for beautiful inkjet prints</p></div></div>
+<div class="head-actions"><button id="langBtn" class="ghost">فارسی</button><button id="installBtn" class="ghost" hidden>Install app</button></div></header>
+<main>
+<section class="topline"><div><span class="pill">CANON PIXMA G2430</span> <span class="pill muted" id="paperPill">PLAIN PAPER PROFILE</span></div><p id="offlineNote">Runs locally in your browser. Your photos stay on this device.</p></section>
+<section class="card">
+<div class="section-title"><h2 data-i18n="photo">1. Choose a photo</h2><span id="fileName" class="muted small">No image selected</span></div>
+<label class="upload" for="fileInput"><span class="upload-icon">＋</span><strong data-i18n="choose">Choose image</strong><small data-i18n="formats">JPG, PNG, WebP or browser-supported image</small></label>
+<input id="fileInput" type="file" accept="image/*">
+<div class="preview-wrap" id="previewWrap" hidden><div class="preview-head"><strong data-i18n="preview">Preview</strong><div class="toggle"><button id="beforeBtn" class="active" data-i18n="after">Optimized</button><button id="afterBtn" data-i18n="original">Original</button></div></div><canvas id="preview" aria-label="Photo preview"></canvas></div>
+<div class="actions"><button id="autoBtn" class="primary" disabled data-i18n="auto">✦ Optimize automatically</button><button id="resetBtn" class="secondary" disabled data-i18n="reset">Reset</button></div>
+</section>
+<section class="card">
+<div class="section-title"><h2 data-i18n="manual">2. Manual fine-tuning</h2><span class="muted small" data-i18n="adjustNote">Changes update the preview</span></div>
+<div class="sliders">
+<div class="slider-row"><label for="brightness" data-i18n="brightness">Brightness</label><output id="brightnessVal">0</output><input id="brightness" type="range" min="-40" max="40" value="0"></div>
+<div class="slider-row"><label for="contrast" data-i18n="contrast">Contrast</label><output id="contrastVal">8</output><input id="contrast" type="range" min="-40" max="40" value="8"></div>
+<div class="slider-row"><label for="saturation" data-i18n="saturation">Saturation</label><output id="saturationVal">-3</output><input id="saturation" type="range" min="-40" max="40" value="-3"></div>
+<div class="slider-row"><label for="sharpness" data-i18n="sharpness">Sharpness</label><output id="sharpnessVal">8</output><input id="sharpness" type="range" min="0" max="40" value="8"></div>
+</div>
+<p class="hint" data-i18n="hint">Starting point for plain office paper only. Paper, ink and driver settings affect the final result.</p>
+</section>
+<section class="card">
+<div class="section-title"><h2 data-i18n="output">3. Print output</h2></div>
+<div class="grid">
+<div><label for="paper" data-i18n="paper">Paper profile</label><select id="paper"><option value="plain">Plain paper / کاغذ معمولی</option><option value="glossy">Glossy photo / گلاسه براق</option><option value="matte">Matte photo / گلاسه مات</option></select></div>
+<div><label for="size" data-i18n="size">Print size</label><select id="size"><option value="10x15">10 × 15 cm</option><option value="13x18">13 × 18 cm</option><option value="15x21">15 × 21 cm</option><option value="a4">A4</option><option value="custom">Custom / دلخواه</option><option value="original">Original pixels</option></select></div>
+<div id="customBox" hidden><label data-i18n="customSize">Custom size (cm)</label><div class="custom"><input id="customW" type="number" min="1" max="100" value="10"><span>×</span><input id="customH" type="number" min="1" max="100" value="15"></div></div>
+<div><label for="dpi" data-i18n="resolution">Target resolution</label><select id="dpi"><option>300</option><option>240</option><option>200</option><option>150</option></select></div>
+<div><label for="format" data-i18n="format">Export format</label><select id="format"><option value="image/jpeg">JPEG (high quality)</option><option value="image/png">PNG</option></select></div>
+<div><label for="framing" data-i18n="framing">Image framing</label><select id="framing"><option value="crop">Fill / crop edges</option><option value="fit">Fit / white margins</option></select></div>
+</div>
+<div class="dimensions" id="dimensions">Output size: —</div>
+<button id="exportBtn" class="primary full" disabled data-i18n="export">Export print-ready image</button>
+<p class="hint" data-i18n="exportHint">The app exports the correct pixel dimensions for the selected print size and PPI. In the print dialog, select the same paper size and disable “Fit to page” if exact sizing is required.</p>
+</section>
+<section class="card compact">
+<h2 data-i18n="driver">4. Canon driver settings</h2>
+<ul><li data-i18n="driver1">Media Type: Plain Paper</li><li data-i18n="driver2">Print Quality: High (or highest available)</li><li data-i18n="driver3">Color printing: On; grayscale: Off</li><li data-i18n="driver4">Use the same paper size as your exported image.</li></ul>
+<p class="hint" data-i18n="driverHint">This app does not control Canon's printer driver or apply a certified ICC profile. For G2430, print through the Canon driver and compare a test sheet.</p>
+</section>
+</main>
+<footer>Inkjet Photo Optimizer · v1.0 · <span data-i18n="privacy">Private by design: image processing happens on your device.</span></footer>
+<script src="app.js"></script>
+</body></html>

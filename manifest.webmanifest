@@ -1,0 +1,18 @@
+{
+  "name": "Inkjet Photo Optimizer",
+  "short_name": "Inkjet Optimizer",
+  "description": "Offline bilingual photo preparation for inkjet printing",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#111827",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
