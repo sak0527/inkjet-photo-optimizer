@@ -12,11 +12,12 @@
 <main>
 <section class="topline"><div><span class="pill">CANON PIXMA G2430</span> <span class="pill muted" id="paperPill">PLAIN PAPER PROFILE</span></div><p id="offlineNote">Runs locally in your browser. Your photos stay on this device.</p></section>
 <section class="card">
-<div class="section-title"><h2 data-i18n="photo">1. Choose a photo</h2><span id="fileName" class="muted small">No image selected</span></div>
-<label class="upload" for="fileInput"><span class="upload-icon">＋</span><strong data-i18n="choose">Choose image</strong><small data-i18n="formats">JPG, PNG, WebP or browser-supported image</small></label>
-<input id="fileInput" type="file" accept="image/*">
+<div class="section-title"><h2 data-i18n="photo">1. Choose photos</h2><span id="fileName" class="muted small">No image selected</span></div>
+<label class="upload" for="fileInput"><span class="upload-icon">＋</span><strong data-i18n="choose">Choose one or more images</strong><small data-i18n="formats">Select multiple JPG, PNG or WebP images</small></label>
+<input id="fileInput" type="file" accept="image/*" multiple>
+<div id="fileList" class="file-list">برای مشاهده فهرست، عکس انتخاب کنید.</div>
 <div class="preview-wrap" id="previewWrap" hidden><div class="preview-head"><strong data-i18n="preview">Preview</strong><div class="toggle"><button id="beforeBtn" class="active" data-i18n="after">Optimized</button><button id="afterBtn" data-i18n="original">Original</button></div></div><canvas id="preview" aria-label="Photo preview"></canvas></div>
-<div class="actions"><button id="autoBtn" class="primary" disabled data-i18n="auto">✦ Optimize automatically</button><button id="resetBtn" class="secondary" disabled data-i18n="reset">Reset</button></div>
+<div class="actions"><button id="autoBtn" class="primary" disabled data-i18n="auto">✦ Auto settings for this photo</button><button id="resetBtn" class="secondary" disabled data-i18n="reset">Reset sliders</button></div>
 </section>
 <section class="card">
 <div class="section-title"><h2 data-i18n="manual">2. Manual fine-tuning</h2><span class="muted small" data-i18n="adjustNote">Changes update the preview</span></div>
@@ -26,7 +27,7 @@
 <div class="slider-row"><label for="saturation" data-i18n="saturation">Saturation</label><output id="saturationVal">-3</output><input id="saturation" type="range" min="-40" max="40" value="-3"></div>
 <div class="slider-row"><label for="sharpness" data-i18n="sharpness">Sharpness</label><output id="sharpnessVal">8</output><input id="sharpness" type="range" min="0" max="40" value="8"></div>
 </div>
-<p class="hint" data-i18n="hint">Starting point for plain office paper only. Paper, ink and driver settings affect the final result.</p>
+<p class="hint" data-i18n="hint">Auto mode analyzes each photo separately. Manual mode applies the same slider values to all photos.</p>
 </section>
 <section class="card">
 <div class="section-title"><h2 data-i18n="output">3. Print output</h2></div>
@@ -39,8 +40,9 @@
 <div><label for="framing" data-i18n="framing">Image framing</label><select id="framing"><option value="crop">Fill / crop edges</option><option value="fit">Fit / white margins</option></select></div>
 </div>
 <div class="dimensions" id="dimensions">Output size: —</div>
-<button id="exportBtn" class="primary full" disabled data-i18n="export">Export print-ready image</button>
-<p class="hint" data-i18n="exportHint">The app exports the correct pixel dimensions for the selected print size and PPI. In the print dialog, select the same paper size and disable “Fit to page” if exact sizing is required.</p>
+<label class="batch-mode"><input id="batchMode" type="checkbox" checked disabled><span data-i18n="autoEach">Auto-optimize each photo individually</span></label>
+<button id="exportBtn" class="primary full" disabled data-i18n="export">Optimize photos and download ZIP</button><div id="batchStatus" class="batch-status" hidden></div>
+<p class="hint" data-i18n="exportHint">All selected photos are processed on this device and packed into one ZIP. Original filenames are preserved with an _print suffix.</p>
 </section>
 <section class="card compact">
 <h2 data-i18n="driver">4. Canon driver settings</h2>
@@ -48,6 +50,6 @@
 <p class="hint" data-i18n="driverHint">This app does not control Canon's printer driver or apply a certified ICC profile. For G2430, print through the Canon driver and compare a test sheet.</p>
 </section>
 </main>
-<footer>Inkjet Photo Optimizer · v1.0 · <span data-i18n="privacy">Private by design: image processing happens on your device.</span></footer>
+<footer>Inkjet Photo Optimizer · v1.1 · <span data-i18n="privacy">Private by design: image processing happens on your device.</span></footer>
 <script src="app.js"></script>
 </body></html>
